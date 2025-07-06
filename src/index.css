@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Quicksand-Bold";
+  src: url("/fonts/Quicksand-Bold.ttf");
+}
+@font-face {
+  font-family: "Quicksand-Semibold";
+  src: url("/fonts/Quicksand-SemiBold.ttf");
+}
+@font-face {
+  font-family: "Manrope-Medium";
+  src: url("/fonts/Manrope-Medium.ttf");
+}
+
+@theme {
+  --color-primary: #1f27b6;
+  --color-light-text: #2c2c2c;
+  --color-dark-text: #1e1e1e;
+  --color-accent: #f7931a;
+  --color-accent-2: #ffc107;
+
+  --font-quicksand-bold: "Quicksand-Bold";
+  --font-quicksand-Semibold: "Quicksand-Semibold";
+  --font-manrope-medium: "Manrope-Medium";
+}
+
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+
+  color-scheme: light dark;
+}
+
+@layer utility {
+  h1 {
+    @apply text-4xl font-quicksand-bold md:text-5xl lg:text-6xl leading-tight;
+  }
+
+  h2 {
+    @apply text-2xl font-quicksand-Semibold md:text-3xl lg:text-4xl leading-snug;
+  }
+
+  h3 {
+    @apply text-xl md:text-2xl font-quicksand-Semibold mb-2;
+  }
+
+  h4 {
+    @apply text-lg font-medium mb-1;
+  }
+
+  p {
+    @apply font-manrope-medium leading-relaxed;
+  }
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply container px-6 md:px-8 lg:px-12 w-full max-w-[1280px] mx-auto;
+  }
+
+  .section-spacing {
+    @apply py-20 md:py-24;
+  }
+
+  .section-title {
+    @apply text-center;
+    /* @apply text-3xl md:text-4xl font-semibold text-center mb-10; */
+  }
+  .section-badge {
+    @apply text-[#4261CF] mx-auto w-fit text-sm px-5 py-2 rounded-full bg-[#4261cf2a];
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .gap-sm {
+    @apply gap-5;
+  }
+  .gap-md {
+    @apply gap-10;
+  }
+  .gap-lg {
+    @apply gap-18;
+  }
+  .nav-back {
+    @apply backdrop-blur-[25px];
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(185, 185, 185, 0.2);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #fff;
+  color: #111;
+  scroll-behavior: smooth;
+}
+
+.no-select {
+  user-select: none;
+  pointer-events: none;
+}
