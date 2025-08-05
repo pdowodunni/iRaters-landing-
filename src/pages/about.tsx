@@ -9,7 +9,8 @@ import { Helmet } from "react-helmet";
 const AboutPage = () => {
   return (
     <>
-      <Helmet>
+    {/* FOR SEO */}
+      <Helmet> 
         <title>iRaters - About Us</title>
         <meta
           name="description"
