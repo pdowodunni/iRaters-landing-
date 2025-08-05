@@ -1,4 +1,4 @@
-# iRaters Dashboard
+# iRaters Landing Page
 
 A React-based landing for iRaters.
 
